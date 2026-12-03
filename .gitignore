@@ -1,2 +1,5 @@
 build/
 .DS_Store
+*.dSYM/
+prog_debug
+prog_release
