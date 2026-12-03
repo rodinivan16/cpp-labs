@@ -1,8 +1,13 @@
 cmake_minimum_required(VERSION 3.10)
-project(lab2)
+project(lab4)
 
-# Ищем Catch2 в системе
-find_package(Catch2 REQUIRED)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Catch2 QUIET)
+if(NOT Catch2_FOUND)
+    add_subdirectory(thirdparty/catch2)
+endif()
 
 add_library(iomanip INTERFACE)
 target_include_directories(iomanip INTERFACE include)
